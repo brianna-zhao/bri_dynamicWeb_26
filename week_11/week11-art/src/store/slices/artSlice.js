@@ -29,25 +29,36 @@ const artSlice = createSlice({
       // assume action.payload is the id of the piece to remove
       state.data = state.data.filter((item) => item.id !== action.payload)
     },
+
+    clearCollection(state) {
+      state.data = []
+    },
   },
 })
 
-export const {changeSearchTerm, addArt, removeArt} = artSlice.actions
+export const {changeSearchTerm, addArt, removeArt , clearCollection,} = artSlice.actions
 
 // export const selectVisibleArt = (state) =>
 //     state.art.data.filter((art)=>
 //         art.name.toLowerCase().includes(state.art.searchTerm.toLowerCase())
 // )
 
-export const selectVisibleArt = createSelector([
-    (state)=> state.art.date,
-    (state) => state.art.searchTerm
-],
-    (date, searchTerm)=>
-        date.filter((art)=>
-    art.name.toLowerCase().includes(state.art.searchTerm.toLowerCase()))
+// export const selectVisibleArt = createSelector(
+//   [(state)=> state.art.date,(state) => state.art.searchTerm],
+//     (date, searchTerm)=>
+//         date.filter((art)=>
+//     art.name.toLowerCase().includes(state.art.searchTerm.toLowerCase()))
 
+// )
+
+export const selectVisibleArt = createSelector(
+  [(state) => state.art.data, (state) => state.art.searchTerm],
+  (data, searchTerm) =>
+    data.filter((art) =>
+      art.name.toLowerCase().includes(searchTerm.toLowerCase())
+    )
 )
+
 
 // export const selectTotalValue = (state) =>
 //     selectVisibleArt(state).reduce((running, art) => running+art.price,0)
@@ -55,4 +66,11 @@ export const selectVisibleArt = createSelector([
 export const selectTotalValue = createSelector([selectVisibleArt], 
     (visible) =>visible.reduce((running, art)=>running +art.price, 0))
 
+export const selectVisibleCount = createSelector(
+  [selectVisibleArt],
+  (visible) => visible.length
+)
+
+
 export const artReducer = artSlice.reducer
+
