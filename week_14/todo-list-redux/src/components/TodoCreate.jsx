@@ -1,26 +1,22 @@
 import {useState} from 'react'
-import {useDispatch} from 'react-redux'
-import {createTodo} from '../api'
-import {todoAdded} from '../features/todosSlice'
+import {useSelector, useDispatch} from 'react-redux'
+import {addTodo, selectIsSaving} from '../features/todosSlice'
 
 const TodoCreate = () => {
   const dispatch = useDispatch()
-  // The input's text is still local state, and that is still right. Nobody
-  // else needs to know what you are halfway through typing.
+  const isSaving = useSelector(selectIsSaving)
   const [title, setTitle] = useState('')
 
   const handleChange = (event) => {
     setTitle(event.target.value)
   }
 
-  // Two steps, in order: talk to the server, THEN tell the store. The
-  // component is now doing both jobs.
-  const handleSubmit = async (event) => {
+  const handleSubmit = (event) => {
     event.preventDefault()
+    if (title.trim() === '') return
 
-    const newTodo = await createTodo(title)
-    dispatch(todoAdded(newTodo))
-
+    // Not async any more. One dispatch, and the slice deals with the rest.
+    dispatch(addTodo(title))
     setTitle('')
   }
 
@@ -33,7 +29,14 @@ const TodoCreate = () => {
         placeholder="What needs doing?"
         className="flex-1 border border-gray-300 rounded px-3 py-2"
       />
-      <button className="bg-blue-900 text-white px-5 py-2 rounded">Add</button>
+      {/* isSaving came free with the pending action. We did not have to
+          invent it, set it, or remember to unset it. */}
+      <button
+        disabled={isSaving}
+        className="bg-blue-900 text-white px-5 py-2 rounded disabled:opacity-50"
+      >
+        {isSaving ? 'Saving' : 'Add'}
+      </button>
     </form>
   )
 }

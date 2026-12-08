@@ -2,10 +2,8 @@ import {useEffect} from 'react'
 import {useSelector, useDispatch} from 'react-redux'
 import TodoCreate from './components/TodoCreate'
 import TodoList from './components/TodoList'
-import {fetchTodos} from './api'
 import {
-  todosLoaded,
-  loadingFailed,
+  fetchTodos,
   selectTodos,
   selectIsLoading,
   selectError,
@@ -19,21 +17,10 @@ const App = () => {
   const error = useSelector(selectError)
   const count = useSelector(selectTodoCount)
 
-  // Look at what this effect has to do. It talks to the server, it decides
-  // which action to dispatch, and it handles the failure. None of that is
-  // rendering, and none of it belongs in a component.
+  // Compare this with last class. No try, no catch, no api import, and no
+  // decision about which action to dispatch. Say what you want to happen.
   useEffect(() => {
-    const load = async () => {
-      try {
-        const todos = await fetchTodos()
-        dispatch(todosLoaded(todos))
-      } catch (err) {
-        console.error(err)
-        dispatch(loadingFailed('Could not reach the server. Is `npm run server` running?'))
-      }
-    }
-
-    load()
+    dispatch(fetchTodos())
   }, [dispatch])
 
   return (

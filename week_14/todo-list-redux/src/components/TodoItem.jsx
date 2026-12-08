@@ -1,28 +1,24 @@
 import {useState} from 'react'
 import {useDispatch} from 'react-redux'
 import TodoEdit from './TodoEdit'
-import {deleteTodo, updateTodo} from '../api'
-import {todoRemoved, todoUpdated} from '../features/todosSlice'
+import {removeTodo, editTodo} from '../features/todosSlice'
 
 const TodoItem = (props) => {
   const {todo} = props
   const dispatch = useDispatch()
-  // Local state, and still correct. Redux is for things other components
-  // need. Nobody else cares whether this row is being edited.
   const [showEdit, setShowEdit] = useState(false)
 
-  const handleDelete = async () => {
-    await deleteTodo(todo.id)
-    dispatch(todoRemoved(todo.id))
+  const handleDelete = () => {
+    dispatch(removeTodo(todo.id))
   }
 
   const handleEditClick = () => {
     setShowEdit(!showEdit)
   }
 
-  const handleSubmit = async (id, newTitle) => {
-    const updated = await updateTodo({...todo, title: newTitle})
-    dispatch(todoUpdated(updated))
+  const handleSubmit = (id, newTitle) => {
+    // one argument only. Everything the thunk needs goes in one value.
+    dispatch(editTodo({...todo, title: newTitle}))
     setShowEdit(false)
   }
 
