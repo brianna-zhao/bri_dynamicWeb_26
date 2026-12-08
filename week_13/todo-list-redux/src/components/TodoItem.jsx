@@ -1,24 +1,28 @@
 import {useState} from 'react'
+import {useDispatch} from 'react-redux'
 import TodoEdit from './TodoEdit'
-import useTodosContext from '../hooks/use-todos-context'
+import {deleteTodo, updateTodo} from '../api'
+import {todoRemoved, todoUpdated} from '../features/todosSlice'
 
 const TodoItem = (props) => {
   const {todo} = props
-  // STILL local state, and still correct. Context is for things other
-  // components need. Nobody else cares whether this row is being edited.
+  const dispatch = useDispatch()
+  // Local state, and still correct. Redux is for things other components
+  // need. Nobody else cares whether this row is being edited.
   const [showEdit, setShowEdit] = useState(false)
-  const {deleteTodoById, editTodoById} = useTodosContext()
 
-  const handleDelete = () => {
-    deleteTodoById(todo.id)
+  const handleDelete = async () => {
+    await deleteTodo(todo.id)
+    dispatch(todoRemoved(todo.id))
   }
 
   const handleEditClick = () => {
     setShowEdit(!showEdit)
   }
 
-  const handleSubmit = (id, newTitle) => {
-    editTodoById(id, newTitle)
+  const handleSubmit = async (id, newTitle) => {
+    const updated = await updateTodo({...todo, title: newTitle})
+    dispatch(todoUpdated(updated))
     setShowEdit(false)
   }
 

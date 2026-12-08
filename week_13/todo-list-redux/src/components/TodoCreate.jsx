@@ -1,20 +1,26 @@
 import {useState} from 'react'
-import useTodosContext from '../hooks/use-todos-context'
+import {useDispatch} from 'react-redux'
+import {createTodo} from '../api'
+import {todoAdded} from '../features/todosSlice'
 
 const TodoCreate = () => {
-  const {createTodo} = useTodosContext()
-  // the input's text lives here -- this component owns it, because nobody
-  // else needs to know what you are halfway through typing
+  const dispatch = useDispatch()
+  // The input's text is still local state, and that is still right. Nobody
+  // else needs to know what you are halfway through typing.
   const [title, setTitle] = useState('')
 
   const handleChange = (event) => {
     setTitle(event.target.value)
   }
 
-  const handleSubmit = (event) => {
+  // Two steps, in order: talk to the server, THEN tell the store. The
+  // component is now doing both jobs.
+  const handleSubmit = async (event) => {
     event.preventDefault()
-    createTodo(title)
-    // clear the box. This is only possible BECAUSE the input is controlled.
+
+    const newTodo = await createTodo(title)
+    dispatch(todoAdded(newTodo))
+
     setTitle('')
   }
 

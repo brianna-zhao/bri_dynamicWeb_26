@@ -1,11 +1,11 @@
+import {useSelector} from 'react-redux'
 import TodoItem from './TodoItem'
-import useTodosContext from '../hooks/use-todos-context'
+import {selectTodos} from '../features/todosSlice'
 
 const TodoList = () => {
-  // no props at all. TodoList was passing onDelete and onEdit straight
-  // through without ever using them -- that is what prop drilling looks like,
-  // and it is gone now.
-  const {todos} = useTodosContext()
+  // Still no props. useSelector replaces useTodosContext and the component
+  // is otherwise untouched.
+  const todos = useSelector(selectTodos)
 
   const renderedTodos = todos.map((todo) => {
     return <TodoItem key={todo.id} todo={todo} />

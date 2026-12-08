@@ -1,15 +1,40 @@
 import {useEffect} from 'react'
+import {useSelector, useDispatch} from 'react-redux'
 import TodoCreate from './components/TodoCreate'
 import TodoList from './components/TodoList'
-import useTodosContext from './hooks/use-todos-context'
+import {fetchTodos} from './api'
+import {
+  todosLoaded,
+  loadingFailed,
+  selectTodos,
+  selectIsLoading,
+  selectError,
+  selectTodoCount,
+} from './features/todosSlice'
 
 const App = () => {
-  // no useState, no handlers, no api imports. App renders and that is all.
-  const {todos, isLoading, error, fetchTodos} = useTodosContext()
+  const dispatch = useDispatch()
+  const todos = useSelector(selectTodos)
+  const isLoading = useSelector(selectIsLoading)
+  const error = useSelector(selectError)
+  const count = useSelector(selectTodoCount)
 
+  // Look at what this effect has to do. It talks to the server, it decides
+  // which action to dispatch, and it handles the failure. None of that is
+  // rendering, and none of it belongs in a component.
   useEffect(() => {
-    fetchTodos()
-  }, [fetchTodos])
+    const load = async () => {
+      try {
+        const todos = await fetchTodos()
+        dispatch(todosLoaded(todos))
+      } catch (err) {
+        console.error(err)
+        dispatch(loadingFailed('Could not reach the server. Is `npm run server` running?'))
+      }
+    }
+
+    load()
+  }, [dispatch])
 
   return (
     <div className="max-w-xl mx-auto p-8">
@@ -27,7 +52,7 @@ const App = () => {
       )}
 
       <p className="mt-6 text-sm text-gray-500">
-        {todos.length} {todos.length === 1 ? 'thing' : 'things'} to do
+        {count} {count === 1 ? 'thing' : 'things'} to do
       </p>
     </div>
   )
