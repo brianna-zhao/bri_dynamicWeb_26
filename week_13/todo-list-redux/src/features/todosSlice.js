@@ -1,3 +1,13 @@
+// I would use useState just because i am have more practice with it and app has one page
+// so App can pass the todos to the components easily.
+// Switch to useReducer if the logic become too complex.
+// I would consider Redux if more pages needed to read/update the same todos.
+//i'm gonna be honest i'm still in like a 50% understandng of how redux work.
+//like i kinda know how it works but idk how to do it from strach still. 
+// 5 await calls
+//todos still there and console pop a warining, 
+// i through all the todos will be gone
+//and shows could't reach server is npm run server running
 import {createSlice} from '@reduxjs/toolkit'
 
 const todosSlice = createSlice({
