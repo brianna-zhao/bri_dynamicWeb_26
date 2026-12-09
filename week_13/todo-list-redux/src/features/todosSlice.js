@@ -66,6 +66,5 @@ export const {
 export const selectTodos = (state) => state.todos.items
 export const selectIsLoading = (state) => state.todos.isLoading
 export const selectError = (state) => state.todos.error
-export const selectTodoCount = (state) => state.todos.items.length
-
+export const selectRemainTodoCount = (state) =>state.todos.items.filter((todo) => !todo.done).length
 export default todosSlice.reducer

@@ -1,8 +1,8 @@
 import {useState} from 'react'
 import {useDispatch} from 'react-redux'
 import TodoEdit from './TodoEdit'
-import {deleteTodo, updateTodo} from '../api'
-import {todoRemoved, todoUpdated} from '../features/todosSlice'
+import {deleteTodo, updateTodo, updateTodoDone} from '../api'
+import {todoRemoved, todoUpdated, todoDoneUpdated} from '../features/todosSlice'
 
 const TodoItem = (props) => {
   const {todo} = props

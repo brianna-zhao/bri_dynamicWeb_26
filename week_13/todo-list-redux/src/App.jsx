@@ -9,7 +9,7 @@ import {
   selectTodos,
   selectIsLoading,
   selectError,
-  selectTodoCount,
+  selectRemainTodoCount,
 } from './features/todosSlice'
 
 const App = () => {
@@ -17,8 +17,7 @@ const App = () => {
   const todos = useSelector(selectTodos)
   const isLoading = useSelector(selectIsLoading)
   const error = useSelector(selectError)
-  const count = useSelector(selectTodoCount)
-
+const count = useSelector(selectRemainTodoCount)
   // Look at what this effect has to do. It talks to the server, it decides
   // which action to dispatch, and it handles the failure. None of that is
   // rendering, and none of it belongs in a component.
