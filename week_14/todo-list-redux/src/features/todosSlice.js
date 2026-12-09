@@ -1,3 +1,4 @@
+//i use object check todo ID so each row is unique and can check its own done status
 import {createSlice, createAsyncThunk} from '@reduxjs/toolkit'
 import * as api from '../api'
 
@@ -17,6 +18,7 @@ export const fetchTodos = createAsyncThunk('todos/fetchTodos', async () => {
   return await api.fetchTodos()
 })
 
+
 export const addTodo = createAsyncThunk('todos/addTodo', async (title) => {
   // the server sends back the whole todo, with its id
   return await api.createTodo(title)
@@ -33,14 +35,22 @@ export const editTodo = createAsyncThunk('todos/editTodo', async (todo) => {
   return await api.updateTodo(todo)
 })
 
+export const toggleTodo = createAsyncThunk(
+  'todos/toggleTodo',
+  async ({id, done}) => {
+    return await api.updateTodoDone(id, done)
+  }
+)
+
 const todosSlice = createSlice({
   name: 'todos',
-
+//HERE
   initialState: {
     items: [],
     isLoading: true,
     isSaving: false,
     error: null,
+    pendingById: {},
   },
 
   // Empty. Look at it. Every reducer we wrote last class was really a
@@ -92,13 +102,30 @@ const todosSlice = createSlice({
           todo.title = updated.title
         }
       })
-  },
-})
+//here
+      .addCase(toggleTodo.pending, (state, action) => {
+        state.pendingById[action.meta.arg.id] = true
+      })
+      .addCase(toggleTodo.fulfilled, (state, action) => {
+        const {id, done} = action.payload
+        const todo = state.items.find((item) => item.id === id)
+
+        if (todo) {
+          todo.done = done
+        }
+
+        delete state.pendingById[action.meta.arg.id]
+      })
+      .addCase(toggleTodo.rejected, (state, action) => {
+        delete state.pendingById[action.meta.arg.id]
+      })
+        },
+      })
 
 export const selectTodos = (state) => state.todos.items
 export const selectIsLoading = (state) => state.todos.isLoading
 export const selectIsSaving = (state) => state.todos.isSaving
 export const selectError = (state) => state.todos.error
-export const selectTodoCount = (state) => state.todos.items.length
-
+export const selectTodoCount = (state) =>
+  state.todos.items.filter((todo) => !todo.done).length
 export default todosSlice.reducer

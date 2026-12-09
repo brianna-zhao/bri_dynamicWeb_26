@@ -25,3 +25,9 @@ export const updateTodo = async (todo) => {
   const response = await axios.put(`${BASE}/todos/${todo.id}`, todo)
   return response.data
 }
+
+
+export const updateTodoDone = async (id, done) => {
+  const response = await axios.patch(`${BASE}/todos/${id}`, {done})
+  return response.data
+}
