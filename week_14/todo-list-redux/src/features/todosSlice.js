@@ -1,4 +1,15 @@
 //i use object check todo ID so each row is unique and can check its own done status
+
+
+//part3
+//error message popup: That did not save. Try again.
+//first error message says npm run server is not running, then after i run the server and refresh only the todos
+//in the database are left, the deleted one did not showup
+//click delete but not updaed and the item is still there
+//but error message says 404 not found
+// because the reducer needs the returned ID to know which row to remove.
+
+
 import {createSlice, createAsyncThunk} from '@reduxjs/toolkit'
 import * as api from '../api'
 
