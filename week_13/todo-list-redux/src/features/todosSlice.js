@@ -42,6 +42,15 @@ const todosSlice = createSlice({
         todo.title = updated.title
       }
     },
+
+    todoDoneUpdated(state, action) {
+      const {id, done} = action.payload
+      const todo = state.items.find((item) => item.id === id)
+
+      if (todo) {
+        todo.done = done
+  }
+},
   },
 })
 
@@ -51,6 +60,7 @@ export const {
   todoAdded,
   todoRemoved,
   todoUpdated,
+  todoDoneUpdated,
 } = todosSlice.actions
 
 export const selectTodos = (state) => state.todos.items

@@ -26,13 +26,28 @@ const TodoItem = (props) => {
     setShowEdit(false)
   }
 
+  const handleDoneChange = async (event) => {
+    const done = event.target.checked
+    const updatedTodo = await updateTodoDone(todo.id, done)
+    dispatch(todoDoneUpdated(updatedTodo))
+}
+
   if (showEdit) {
     return <TodoEdit todo={todo} onSubmit={handleSubmit} />
   }
 
   return (
     <div className="flex items-center justify-between border-b border-gray-200 py-3">
-      <span>{todo.title}</span>
+      <label className="flex items-center gap-2">
+        <input
+          type="checkbox"
+          checked={Boolean(todo.done)}
+          onChange={handleDoneChange}
+        />
+        <span className={todo.done ? 'text-gray-500 line-through' : ''}>
+          {todo.title}
+        </span>
+</label>
       <div className="flex gap-3 text-sm">
         <button onClick={handleEditClick} className="text-blue-700">
           edit

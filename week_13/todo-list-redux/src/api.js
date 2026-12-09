@@ -11,7 +11,7 @@ export const fetchTodos = async () => {
 
 export const createTodo = async (title) => {
   // we send the title. The server sends back the whole todo, WITH an id.
-  const response = await axios.post(`${BASE}/todos`, {title})
+  const response = await axios.post(`${BASE}/todos`, {title, done:false})
   return response.data
 }
 
@@ -23,5 +23,10 @@ export const updateTodo = async (todo) => {
   // PUT REPLACES the record. Send the whole todo, not just the bit that
   // changed, or everything else on it is gone.
   const response = await axios.put(`${BASE}/todos/${todo.id}`, todo)
+  return response.data
+}
+
+export const updateTodoDone = async (id, done) => {
+  const response = await axios.patch(`${BASE}/todos/${id}`, {done})
   return response.data
 }

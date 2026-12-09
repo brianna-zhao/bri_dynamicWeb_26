@@ -2,11 +2,13 @@
   "todos": [
     {
       "title": "dfghjksdfgh",
-      "id": 3
+      "id": 3,
+      "done": false
     },
     {
       "title": "cfgvhj",
-      "id": 4
+      "id": 4,
+      "done": false
     }
   ]
 }
