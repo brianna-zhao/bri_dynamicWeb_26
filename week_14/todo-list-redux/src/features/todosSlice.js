@@ -35,10 +35,17 @@ export const editTodo = createAsyncThunk('todos/editTodo', async (todo) => {
   return await api.updateTodo(todo)
 })
 
+// I use rejectWithValue to put my error message in the rejected action's payload.
+// besides rejectWithValue, getState(), lets thunk read current Redux state.
+
 export const toggleTodo = createAsyncThunk(
   'todos/toggleTodo',
-  async ({id, done}) => {
-    return await api.updateTodoDone(id, done)
+  async ({id, done}, {rejectWithValue}) => {
+    try {
+      return await api.updateTodoDone(id, done)
+    } catch {
+      return rejectWithValue('Couldnot update todo. Try again.')
+    }
   }
 )
 
@@ -118,6 +125,7 @@ const todosSlice = createSlice({
       })
       .addCase(toggleTodo.rejected, (state, action) => {
         delete state.pendingById[action.meta.arg.id]
+        state.error = action.payload ?? 'Could not update this todo.'
       })
         },
       })
