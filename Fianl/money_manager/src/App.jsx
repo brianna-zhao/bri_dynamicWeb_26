@@ -2,7 +2,14 @@ import {useEffect} from 'react'
 import {useSelector, useDispatch} from 'react-redux'
 import TodoCreate from './components/TodoCreate'
 import TodoList from './components/TodoList'
-import {fetchTodos} from './api'
+
+import ExpenseCreate from './components/ExpenseCreate'
+import ExpenseList from './components/ExpenseList'
+import WishlistList from './components/WishlistList'
+import WishlistCreate from './components/WishlistCreate'
+import BudgetSummary from './components/BudgetSummary'
+
+import {fetchTodos, fetchExpenses, fetchBudgets,fetchWishlist} from './api'
 import {
   todosLoaded,
   loadingFailed,
@@ -11,10 +18,16 @@ import {
   selectError,
   selectTodoCount,
 } from './features/todosSlice'
+import {expensesLoaded, selectExpenses} from './features/expensesSlice'
+import {budgetsLoaded, budgetsLoadFailed} from './features/budgetsSlice'
+import {wishlistLoaded, wishlistLoadFailed,} from './features/wishlistSlice'
+
 
 const App = () => {
   const dispatch = useDispatch()
   const todos = useSelector(selectTodos)
+  const expenses = useSelector(selectExpenses)
+
   const isLoading = useSelector(selectIsLoading)
   const error = useSelector(selectError)
   const count = useSelector(selectTodoCount)
@@ -36,9 +49,48 @@ const App = () => {
     load()
   }, [dispatch])
 
+  useEffect(() => {
+    const loadExpenses = async () => {
+      try {
+        const data = await fetchExpenses()
+        dispatch(expensesLoaded(data))
+      } catch (error) {
+        console.error('Could not load expenses:', error)
+      }
+    }
+
+    loadExpenses()
+  }, [dispatch])
+
+  useEffect(() => {
+    const loadBudgets = async () => {
+      try {
+        const data = await fetchBudgets()
+        dispatch(budgetsLoaded(data))
+      } catch {
+        dispatch(budgetsLoadFailed('Could not load budgets.'))
+      }
+    }
+
+    loadBudgets()
+    } , [dispatch])
+
+    useEffect(() => {
+      const loadWishlist = async () => {
+        try {
+          const items = await fetchWishlist()
+          dispatch(wishlistLoaded(items))
+        } catch {
+          dispatch(wishlistLoadFailed('Could not load your wishlist.'))
+        }
+      }
+
+      loadWishlist()
+    }, [dispatch])
+
   return (
     <div className="max-w-xl mx-auto p-8">
-      <h1 className="text-3xl font-bold mb-6">Todo List</h1>
+      {/* <h1 className="text-3xl font-bold mb-6">Todo List</h1>
       <TodoCreate />
 
       {isLoading && <p className="text-gray-500">Loading your todos...</p>}
@@ -49,11 +101,35 @@ const App = () => {
         <p className="text-gray-500">Nothing yet. Add something above.</p>
       ) : (
         <TodoList />
-      )}
+      )} */}
 
       <p className="mt-6 text-sm text-gray-500">
         {count} {count === 1 ? 'thing' : 'things'} to do
       </p>
+      <BudgetSummary />
+
+      <div className="mt-6">
+        <h2 className="text-xl font-bold">Expenses</h2>
+        <ExpenseCreate />
+        <ExpenseList />
+      </div>
+
+      <div className="mt-6">
+        <h2 className="text-xl font-bold">Wishlist</h2>
+        <WishlistCreate />
+        <WishlistList />
+      </div>
+{/* 
+      <div>
+        <h2>Expenses</h2>
+        <ul>
+          {expenses.map((expense) => (
+            <li key={expense.id}>
+              {expense.name} — ${expense.amount.toFixed(2)}
+            </li>
+          ))}
+        </ul>
+</div> */}
     </div>
   )
 }

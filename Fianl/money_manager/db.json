@@ -1,6 +1,58 @@
 {
   "todos": [
-    {"id": 1, "title": "Wake the hell up"},
-    {"id": 2, "title": "Read the week 06 notes"}
+    {
+      "title": "yalla",
+      "id": 1
+    }
+  ],
+  "expenses": [
+    {
+      "id": 1,
+      "name": "Sweater",
+      "amount": 45.99,
+      "category": "Shopping",
+      "date": "2026-12-09"
+    },
+    {
+      "name": "wavudgjhbwa",
+      "amount": 234,
+      "category": "Shopping",
+      "date": "2026-12-08",
+      "id": 2
+    }
+  ],
+  "budgets": [
+    {
+      "id": 1,
+      "category": "Shopping",
+      "month": "2026-12",
+      "limit": 340
+    },
+    {
+      "month": "2026-12",
+      "category": "Transportation",
+      "limit": 0.04,
+      "id": 2
+    }
+  ],
+  "wishlist": [
+    {
+      "id": 1,
+      "name": "Concert Ticket",
+      "price": 899.44,
+      "category": "Entertainment"
+    },
+    {
+      "name": "cutwdqgvjbhsa n",
+      "price": 0.09,
+      "category": "Shopping",
+      "id": 2
+    },
+    {
+      "name": "vyhjb",
+      "price": 23,
+      "category": "Shopping",
+      "id": 3
+    }
   ]
 }
