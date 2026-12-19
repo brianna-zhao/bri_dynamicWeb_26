@@ -20,7 +20,7 @@ const ExpenseEdit = (props) => {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="grid gap-3 py-3">
+    <form onSubmit={handleSubmit} className="money-edit mt-3">
       <label>
         Name
         <input
@@ -28,6 +28,7 @@ const ExpenseEdit = (props) => {
           value={name}
           onChange={(event) => setName(event.target.value)}
           required
+          className="money-field"
         />
       </label>
 
@@ -40,6 +41,7 @@ const ExpenseEdit = (props) => {
           min="0.01"
           step="0.01"
           required
+          className="money-field"
         />
       </label>
 
@@ -49,6 +51,7 @@ const ExpenseEdit = (props) => {
           value={category}
           onChange={(event) => setCategory(event.target.value)}
           required
+          className="money-field"
         >
           <option value="Food">Food</option>
           <option value="Shopping">Shopping</option>
@@ -64,6 +67,7 @@ const ExpenseEdit = (props) => {
           value={date}
           onChange={(event) => setDate(event.target.value)}
           required
+          className="money-field"
         />
       </label>
 
@@ -73,11 +77,11 @@ const ExpenseEdit = (props) => {
         <button
           type="submit"
           disabled={isSaving}
-          className="rounded bg-blue-900 px-4 py-2 text-sm text-white"
+          className="money-button"
         >
           {isSaving ? 'Saving…' : 'Save'}
         </button>
-        <button type="button" onClick={onCancel} disabled={isSaving}>
+        <button type="button" onClick={onCancel} disabled={isSaving} className="money-button money-button--secondary">
           Cancel
         </button>
       </div>

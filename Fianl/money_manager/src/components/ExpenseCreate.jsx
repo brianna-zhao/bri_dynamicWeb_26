@@ -45,35 +45,37 @@ export default function ExpenseCreate() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="my-4 grid gap-3">
+    <form onSubmit={handleSubmit} className="my-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
       <label>
         Name
-        <input
-          type="text"
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-          required
+        <input 
+className="money-field"        type="text"
+        value={name}
+        onChange={(event) => setName(event.target.value)}
+        required
         />
       </label>
 
       <label>
         Amount ($)
         <input
-          type="number"
-          min="0.01"
-          step="0.01"
-          value={amount}
-          onChange={(event) => setAmount(event.target.value)}
-          required
+className="money-field"
+        type="number"
+        min="0.01"
+        step="0.01"
+        value={amount}
+        onChange={(event) => setAmount(event.target.value)}
+        required
         />
       </label>
 
       <label>
         Category
         <select
-          value={category}
-          onChange={(event) => setCategory(event.target.value)}
-          required
+className="money-field"
+        value={category}
+        onChange={(event) => setCategory(event.target.value)}
+        required
         >
           <option value="">Choose a category</option>
           <option value="Food">Food</option>
@@ -86,16 +88,17 @@ export default function ExpenseCreate() {
       <label>
         Date
         <input
-          type="date"
-          value={date}
-          onChange={(event) => setDate(event.target.value)}
-          required
+className="money-field"
+        type="date"
+        value={date}
+      onChange={(event) => setDate(event.target.value)}
+        required
         />
       </label>
 
       {error && <p role="alert" className="text-red-600">{error}</p>}
 
-      <button type="submit" disabled={isSubmitting}>
+      <button type="submit" disabled={isSubmitting} className="money-button sm:col-span-2">
         {isSubmitting ? 'Saving…' : 'Add Expense'}
       </button>
     </form>

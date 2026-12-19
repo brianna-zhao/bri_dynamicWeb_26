@@ -6,8 +6,7 @@ import { createBudget, updateBudget } from '../api'
 import { budgetAdded, budgetUpdated } from '../features/budgetsSlice'
 import BudgetEdit from './BudgetEdit'
 
-const BudgetSummary = () => {
-  const month = '2026-12'
+const BudgetSummary = ({ month, onMonthChange }) => {
   //const category = 'Shopping'
   const [category, setCategory] = useState('Shopping')
 
@@ -62,55 +61,95 @@ const handleCancel = () => {
   setShowEdit(false)
 }
 
+const remaining = budget ? budget.limit - spent : null
+
    return (
-  <div className="mt-6 rounded border border-gray-200 p-4">
-    <h2 className="text-xl font-bold">Monthly Budget · {month}</h2>
+    <div className="rounded-2xl bg-[var(--ice)] p-5 sm:p-6">
+      <h2 className="text-xl font-bold">Monthly Budget · {month}</h2>
 
-    <label className="my-3 block">
-      Category
-      <select
-        value={category}
-        disabled={isSaving}
-        onChange={(event) => {
-          setCategory(event.target.value)
-          handleCancel()
-        }}
-        className="ml-2 rounded border border-gray-300 px-2 py-1"
-      >
-        <option value="Shopping">Shopping</option>
-        <option value="Food">Food</option>
-        <option value="Transportation">Transportation</option>
-        <option value="Entertainment">Entertainment</option>
-      </select>
-    </label>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <label className="block text-sm font-medium">
+          Month
+          <input
+            type="month"
+            value={month}
+            disabled={isSaving}
+            onChange={(event) => {
+              const nextMonth = event.target.value
+              if (!nextMonth) return
 
-    {budget && <p>Budget: ${budget.limit.toFixed(2)}</p>}
-    <p>Spent: ${spent.toFixed(2)}</p>
+              onMonthChange(nextMonth)
+              handleCancel()
+            }}
+            className="mt-1 block w-full rounded-lg border border-[var(--slate)] bg-white px-3 py-2"
+          />
+        </label>
 
-    {budget ? (
-        <p>Remaining: ${(budget.limit - spent).toFixed(2)}</p>
-        ) : (
-        <p className="text-gray-500">No budget set for {category}.</p>
-        )}
+        <label className="block text-sm font-medium">
+          Category
+          <select
+            value={category}
+            disabled={isSaving}
+            onChange={(event) => {
+              setCategory(event.target.value)
+              handleCancel()
+            }}
+            className="mt-1 block w-full rounded-lg border border-[var(--slate)] bg-white px-3 py-2"
+          >
+            <option value="Shopping">Shopping</option>
+            <option value="Food">Food</option>
+            <option value="Transportation">Transportation</option>
+            <option value="Entertainment">Entertainment</option>
+          </select>
+        </label>
+      </div>
 
-        {showEdit ? (
+      <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div className="budget-stat">
+          <dt className="text-sm font-medium">Budget</dt>
+          <dd className="mt-1 text-2xl font-bold tabular-nums">
+            {budget ? `$${budget.limit.toFixed(2)}` : '—'}
+          </dd>
+        </div>
+
+        <div className="budget-stat">
+          <dt className="text-sm font-medium">Spent</dt>
+          <dd className="mt-1 text-2xl font-bold tabular-nums">
+            ${spent.toFixed(2)}
+          </dd>
+        </div>
+
+        <div className="budget-stat budget-stat--remaining">
+          <dt className="text-sm font-medium">Remaining</dt>
+          <dd className="mt-1 text-2xl font-bold tabular-nums">
+            {remaining !== null ? `$${remaining.toFixed(2)}` : '—'}
+          </dd>
+        </div>
+      </dl>
+
+      {!budget && (
+        <p className="mt-3 text-sm">No budget set for {category}.</p>
+      )}
+
+      {showEdit ? (
         <BudgetEdit
-            budget={budget}
-            onSubmit={handleSubmit}
-            onCancel={handleCancel}
-            isSaving={isSaving}
-            error={saveError}
+          budget={budget}
+          onSubmit={handleSubmit}
+          onCancel={handleCancel}
+          isSaving={isSaving}
+          error={saveError}
         />
-        ) : (
+      ) : (
         <button
-            type="button"
-            onClick={() => setShowEdit(true)}
-            className="mt-3 text-blue-700"
+          type="button"
+          onClick={() => setShowEdit(true)}
+          className="mt-4 rounded-lg bg-[var(--navy)] px-4 py-2 font-medium text-white hover:bg-[var(--deep-blue)]"
         >
-            {budget ? 'Edit Budget' : 'Set Budget'}
+          {budget ? 'Edit Budget' : 'Set Budget'}
         </button>
-        )}
-  </div>
-)}
+      )}
+    </div>
+  )
+}
 
 export default BudgetSummary

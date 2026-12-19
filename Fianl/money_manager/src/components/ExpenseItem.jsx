@@ -71,39 +71,40 @@ const ExpenseItem = (props) => {
   }
 
   return (
-    <li className="border-b border-gray-200 py-3">
-    <div className="flex items-center justify-between gap-3">
-        <div>
-            <p className="font-medium">
-                {expense.name} — ${expense.amount.toFixed(2)}
-            </p>
-            <p className="text-sm text-gray-500">
-                {expense.category} · {expense.date}
-            </p>
-        </div>
-        <div className="flex gap-3 text-sm">
-          <button
-            type="button"
-            onClick={handleEditClick}
-            disabled={isSubmitting}
-            className="text-blue-700"
-          >
-            Edit
-          </button>
-          <button
-            type="button"
-            onClick={handleDelete}
-            disabled={isSubmitting}
-            className="text-red-600"
-          >
-            Delete
-          </button>
-        </div>
+  <li className="expense-card mb-2 rounded-xl border py-3 pl-3 pr-2">
+    <div className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
+      <div className="min-w-0 [overflow-wrap:anywhere]">
+        <p className="font-medium">
+          {expense.name} — ${expense.amount.toFixed(2)}
+        </p>
+        <p className="text-sm text-gray-500">
+          {expense.category} · {expense.date}
+        </p>
       </div>
 
-      {error && <p role="alert" className="text-red-600">{error}</p>}
-    </li>
-  )
+      <div className="flex flex-col items-end gap-2 justify-self-end sm:flex-row">
+        <button
+          type="button"
+          onClick={handleEditClick}
+          disabled={isSubmitting}
+          className="money-action money-action--edit"
+        >
+          Edit
+        </button>
+        <button
+          type="button"
+          onClick={handleDelete}
+          disabled={isSubmitting}
+          className="money-action money-action--delete"
+        >
+          Delete
+        </button>
+      </div>
+    </div>
+
+    {error && <p role="alert" className="text-red-600">{error}</p>}
+  </li>
+)
 }
 
 export default ExpenseItem

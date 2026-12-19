@@ -78,7 +78,7 @@ const WishlistCreate = () => {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="my-4 grid gap-3">
+    <form onSubmit={handleSubmit} noValidate className="my-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
       <div>
         <label htmlFor="wishlist-name">Name</label>
         <input
@@ -91,7 +91,8 @@ const WishlistCreate = () => {
           required
           aria-invalid={showError('name') ? true : undefined}
           aria-describedby={showError('name') ? 'wishlist-name-error' : undefined}
-          className="block w-full rounded border border-gray-300 px-3 py-2"
+                    className="money-field"
+
         />
         {showError('name') && (
           <p id="wishlist-name-error" className="mt-1 text-sm text-red-700">
@@ -114,7 +115,7 @@ const WishlistCreate = () => {
           required
           aria-invalid={showError('price') ? true : undefined}
           aria-describedby={showError('price') ? 'wishlist-price-error' : undefined}
-          className="block w-full rounded border border-gray-300 px-3 py-2"
+          className="money-field"
         />
         {showError('price') && (
           <p id="wishlist-price-error" className="mt-1 text-sm text-red-700">
@@ -136,7 +137,8 @@ const WishlistCreate = () => {
           aria-describedby={
             showError('category') ? 'wishlist-category-error' : undefined
           }
-          className="block w-full rounded border border-gray-300 px-3 py-2"
+                    className="money-field"
+
         >
           <option value="">Choose a category</option>
           <option value="Food">Food</option>
@@ -156,7 +158,7 @@ const WishlistCreate = () => {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="justify-self-start rounded bg-blue-900 px-4 py-2 text-white"
+        className="money-button justify-self-start sm:col-span-2"
       >
         {isSubmitting ? 'Adding…' : 'Add to Wishlist'}
       </button>

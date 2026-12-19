@@ -18,14 +18,14 @@ const WishlistEdit = (props) => {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="grid gap-3 py-3">
+    <form onSubmit={handleSubmit} className="money-edit money-edit--wishlist">
       <label>
         Name
         <input
           type="text"
           value={name}
           onChange={(event) => setName(event.target.value)}
-          className="block w-full rounded border px-3 py-2"
+          className="font-semibold text-[var(--ink)]"
           required
         />
       </label>
@@ -38,7 +38,7 @@ const WishlistEdit = (props) => {
           step="0.01"
           value={price}
           onChange={(event) => setPrice(event.target.value)}
-          className="block w-full rounded border px-3 py-2"
+          className="font-semibold text-[var(--ink)]"
           required
         />
       </label>
@@ -48,7 +48,7 @@ const WishlistEdit = (props) => {
         <select
           value={category}
           onChange={(event) => setCategory(event.target.value)}
-          className="block w-full rounded border px-3 py-2"
+          className="money-field"
           required
         >
           <option value="Food">Food</option>
@@ -61,10 +61,10 @@ const WishlistEdit = (props) => {
       {error && <p role="alert" className="text-red-600">{error}</p>}
 
       <div className="flex gap-3">
-        <button type="submit" disabled={isSaving}>
+        <button type="submit" disabled={isSaving} className="money-button">
           {isSaving ? 'Saving…' : 'Save'}
         </button>
-        <button type="button" onClick={onCancel} disabled={isSaving}>
+        <button type="button" onClick={onCancel} disabled={isSaving} className="money-button money-button--secondary">
           Cancel
         </button>
       </div>

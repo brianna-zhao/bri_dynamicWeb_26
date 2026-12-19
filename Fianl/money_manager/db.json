@@ -19,6 +19,27 @@
       "category": "Shopping",
       "date": "2026-12-08",
       "id": 2
+    },
+    {
+      "name": "cfhgv",
+      "amount": 0.06,
+      "category": "Food",
+      "date": "2026-12-22",
+      "id": 4
+    },
+    {
+      "name": "fghj",
+      "amount": 30,
+      "category": "Food",
+      "date": "2026-12-15",
+      "id": 5
+    },
+    {
+      "name": "fgh",
+      "amount": 34,
+      "category": "Entertainment",
+      "date": "2026-12-14",
+      "id": 6
     }
   ],
   "budgets": [
@@ -31,8 +52,14 @@
     {
       "month": "2026-12",
       "category": "Transportation",
-      "limit": 0.04,
+      "limit": 390,
       "id": 2
+    },
+    {
+      "month": "2026-12",
+      "category": "Entertainment",
+      "limit": 234,
+      "id": 3
     }
   ],
   "wishlist": [
@@ -40,7 +67,7 @@
       "id": 1,
       "name": "Concert Ticket",
       "price": 899.44,
-      "category": "Entertainment"
+      "category": "Shopping"
     },
     {
       "name": "cutwdqgvjbhsa n",
@@ -53,6 +80,24 @@
       "price": 23,
       "category": "Shopping",
       "id": 3
+    },
+    {
+      "name": "happy",
+      "price": 23456,
+      "category": "Entertainment",
+      "id": 4
+    },
+    {
+      "name": "rydctfgjyh",
+      "price": 56,
+      "category": "Food",
+      "id": 5
+    },
+    {
+      "name": "fgh",
+      "price": 2233,
+      "category": "Transportation",
+      "id": 6
     }
   ]
 }

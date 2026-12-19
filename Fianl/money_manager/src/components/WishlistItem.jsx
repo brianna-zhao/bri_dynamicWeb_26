@@ -6,7 +6,7 @@ import {wishlistItemRemoved, wishlistItemUpdated,} from '../features/wishlistSli
 import {selectRemainingCentsByCategory } from '../features/budgetsSlice'
 
 const WishlistItem = (props) => {
-  const {item} = props
+  const {item, month} = props
   const dispatch = useDispatch()
 
   const [showEdit, setShowEdit] = useState(false)
@@ -56,35 +56,42 @@ const WishlistItem = (props) => {
     }
   }
 
-
-
-    const month = '2026-12'
     const { isLoading, error: budgetError } = useSelector((state) => state.budgets)
 
     const remainingCents = useSelector((state) =>
     selectRemainingCentsByCategory(state, month, item.category)
     )
 
-    let budgetMessage = `Set a budget for ${item.category} to check.`
-    if (isLoading) {
-    budgetMessage = 'Loading budget…'
-    } else if (budgetError) {
-    budgetMessage = 'Could not load the budget.'
-    } else if (remainingCents !== null) {
-    const priceCents = Math.round(item.price * 100)
-    const afterPurchaseCents = remainingCents - priceCents
+//     // if (afterPurchaseCents >= 0) {
+//     //     budgetMessage = `Within budget · $${(afterPurchaseCents / 100).toFixed(2)} left after purchase`
+//     // } else {
+//     //     budgetMessage = `Over budget by $${(-afterPurchaseCents / 100).toFixed(2)}`
+//     // }
+//     // }
+        let budgetMessage = `Set a budget for ${item.category} to check.`
+        let budgetStatusClass = 'wishlist-status'
 
-    if (afterPurchaseCents >= 0) {
-        budgetMessage = `Within budget · $${(afterPurchaseCents / 100).toFixed(2)} left after purchase`
-    } else {
-        budgetMessage = `Over budget by $${(-afterPurchaseCents / 100).toFixed(2)}`
-    }
-    }
+        if (isLoading) {
+        budgetMessage = 'Loading budget…'
+        } else if (budgetError) {
+        budgetMessage = 'Could not load the budget.'
+        } else if (remainingCents !== null) {
+        const priceCents = Math.round(item.price * 100)
+        const afterPurchaseCents = remainingCents - priceCents
+
+        if (afterPurchaseCents >= 0) {
+            budgetStatusClass = 'wishlist-status wishlist-status--within'
+            budgetMessage = `Within budget · $${(afterPurchaseCents / 100).toFixed(2)} left after purchase`
+        } else {
+            budgetStatusClass = 'wishlist-status wishlist-status--over'
+            budgetMessage = `Over budget by $${(-afterPurchaseCents / 100).toFixed(2)}`
+        }
+        }
 
 
   if (showEdit) {
     return (
-      <li className="border-b border-gray-200">
+      <li className="wishlist-card mb-2 rounded-xl border">
         <WishlistEdit
           item={item}
           onSubmit={handleSubmit}
@@ -97,38 +104,38 @@ const WishlistItem = (props) => {
   }
 
   return (
-    <li className="border-b border-gray-200 py-3">
-      <div className="flex items-center justify-between gap-3">
-        <div>
-          <p>{item.name} — ${item.price.toFixed(2)}</p>
-          <p className="text-sm text-gray-500">{item.category}</p>
-          <p className="mt-1 text-sm">{budgetMessage}</p>
-        </div>
-
-        <div className="flex gap-3">
-          <button
-            type="button"
-            onClick={handleEditClick}
-            disabled={isDeleting}
-            className="text-blue-700"
-          >
-            Edit
-          </button>
-
-          <button
-            type="button"
-            onClick={handleDelete}
-            disabled={isDeleting}
-            className="text-red-600"
-          >
-            {isDeleting ? 'Deleting…' : 'Delete'}
-          </button>
-        </div>
+  <li className="wishlist-card mb-2 rounded-xl border py-3 pl-3 pr-2">
+    <div className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
+      <div className="min-w-0 [overflow-wrap:anywhere]">
+        <p>{item.name} — ${item.price.toFixed(2)}</p>
+        <p className="text-sm text-gray-500">{item.category}</p>
+        <p className={budgetStatusClass}>{budgetMessage}</p>
       </div>
 
-      {error && <p role="alert" className="text-red-600">{error}</p>}
-    </li>
-  )
+      <div className="flex flex-col items-end gap-2 justify-self-end sm:flex-row">
+        <button
+          type="button"
+          onClick={handleEditClick}
+          disabled={isDeleting}
+          className="money-action money-action--edit"
+        >
+          Edit
+        </button>
+
+        <button
+          type="button"
+          onClick={handleDelete}
+          disabled={isDeleting}
+          className="money-action money-action--delete"
+        >
+          {isDeleting ? 'Deleting…' : 'Delete'}
+        </button>
+      </div>
+    </div>
+
+    {error && <p role="alert" className="text-red-600">{error}</p>}
+  </li>
+)
 }
 
 export default WishlistItem

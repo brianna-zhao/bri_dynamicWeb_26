@@ -1,1 +1,160 @@
-@import 'tailwindcss';
+@import "tailwindcss";
+
+:root {
+  --snow: #f8f3eb;
+  --ink: #25533f;
+  --navy: var(--ink);
+  --deep-blue: #1b4232;
+  --ice: #aacc96;
+  --mist: #b8cee8;
+  --slate: #879784;
+  --rose: #f4beae;
+  --butter: #efce7b;
+  --earth: #876029;
+}
+
+.money-page {
+  min-height: 100vh;
+  background-color: var(--snow);
+  color: var(--ink);
+}
+
+.money-title {
+  color: var(--navy);
+}
+
+.money-panel {
+  min-width: 0;
+  background-color: white;
+  border: 1px solid var(--mist);
+  border-radius: 1rem;
+}
+
+.money-panel--expenses {
+  background-color: color-mix(in srgb, var(--mist) 30%, white);
+}
+
+.money-panel--wishlist {
+  background-color: color-mix(in srgb, var(--butter) 24%, white);
+  border-color: var(--butter);
+}
+
+.budget-stat {
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background-color: var(--snow);
+}
+
+.budget-stat--remaining {
+  background-color: var(--navy);
+  color: white;
+}
+
+.money-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--slate);
+  border-radius: 0.5rem;
+  background-color: white;
+  color: var(--ink);
+}
+
+.money-field:focus-visible,
+.money-action:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
+.money-button {
+  justify-self: start;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--navy);
+  color: white;
+  font-weight: 500;
+}
+
+.money-button:hover:not(:disabled),
+.money-action--edit:hover:not(:disabled) {
+  background-color: var(--deep-blue);
+}
+
+.money-button--secondary {
+  border: 1px solid var(--slate);
+  background-color: var(--snow);
+  color: var(--navy);
+}
+
+.money-button--secondary:hover:not(:disabled) {
+  background-color: var(--mist);
+}
+
+.money-button:disabled,
+.money-action:disabled {
+  opacity: 0.5;
+}
+
+.money-edit {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background-color: var(--snow);
+}
+
+.expense-card {
+  background-color: color-mix(in srgb, var(--mist) 55%, white);
+  border-color: var(--mist);
+}
+
+.wishlist-card,
+.money-edit--wishlist {
+  background-color: color-mix(in srgb, var(--butter) 46%, white);
+  border-color: var(--butter);
+}
+
+.money-action {
+  padding: 0.375rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.money-action--edit {
+  background-color: var(--navy);
+  color: white;
+}
+
+.money-action--delete {
+  border-color: var(--earth);
+  background-color: white;
+  color: var(--earth);
+}
+
+.money-action--delete:hover:not(:disabled) {
+  background-color: var(--rose);
+  color: var(--ink);
+}
+
+.wishlist-status {
+  display: inline-block;
+  margin-top: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.375rem;
+  background-color: white;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.wishlist-status--within {
+  background-color: var(--ice);
+}
+
+.wishlist-status--over {
+  background-color: var(--rose);
+}

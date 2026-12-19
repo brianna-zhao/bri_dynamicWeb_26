@@ -13,7 +13,7 @@ const BudgetEdit = (props) => {
         onSubmit(budget?.id, { limit: Number(limit) })  }
 
   return (
-    <form onSubmit={handleSubmit} className="grid gap-2 py-3">
+    <form onSubmit={handleSubmit} className="money-edit mt-3">
       <label>
         Month budget ($)
         <input
@@ -23,7 +23,7 @@ const BudgetEdit = (props) => {
           value={limit}
           onChange={handleChange}
           required
-          className="mt-1 block w-full rounded border border-gray-300 px-3 py-2"
+          className="money-field"
         />
       </label>
 
@@ -33,12 +33,12 @@ const BudgetEdit = (props) => {
         <button
           type="submit"
           disabled={isSaving}
-          className="rounded bg-blue-900 px-4 py-2 text-sm text-white"
+          className="money-button"
         >
           {isSaving ? 'Saving…' : 'Save'}
         </button>
 
-        <button type="button" onClick={onCancel} disabled={isSaving}>
+        <button type="button" onClick={onCancel} disabled={isSaving} className="money-button money-button--secondary">
           Cancel
         </button>
       </div>
