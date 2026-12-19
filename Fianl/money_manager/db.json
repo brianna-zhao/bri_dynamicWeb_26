@@ -60,6 +60,12 @@
       "category": "Entertainment",
       "limit": 234,
       "id": 3
+    },
+    {
+      "month": "2026-12",
+      "category": "sfyhyjguhjk",
+      "limit": 370,
+      "id": 4
     }
   ],
   "wishlist": [
@@ -98,6 +104,12 @@
       "price": 2233,
       "category": "Transportation",
       "id": 6
+    },
+    {
+      "name": "2345",
+      "price": 234,
+      "category": "sfyhyjguhjk",
+      "id": 7
     }
   ]
 }

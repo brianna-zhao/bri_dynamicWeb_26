@@ -2,6 +2,7 @@ import {useState} from 'react'
 import {useDispatch} from 'react-redux'
 import {createWishlistItem} from '../api'
 import {wishlistItemAdded} from '../features/wishlistSlice'
+import CategoryOptions from './CategoryOptions'
 
 const EMPTY = { name: '', price: '', category: '' }
 
@@ -132,27 +133,23 @@ const WishlistCreate = () => {
           value={values.category}
           onChange={handleChange}
           onBlur={handleBlur}
+          className="money-field"
           required
           aria-invalid={showError('category') ? true : undefined}
           aria-describedby={
             showError('category') ? 'wishlist-category-error' : undefined
           }
-                    className="money-field"
-
         >
           <option value="">Choose a category</option>
-          <option value="Food">Food</option>
-          <option value="Shopping">Shopping</option>
-          <option value="Transportation">Transportation</option>
-          <option value="Entertainment">Entertainment</option>
+          <CategoryOptions current={values.category} />
         </select>
+
         {showError('category') && (
           <p id="wishlist-category-error" className="mt-1 text-sm text-red-700">
             {errors.category}
           </p>
         )}
       </div>
-
       {submitError && <p role="alert" className="text-red-700">{submitError}</p>}
 
       <button

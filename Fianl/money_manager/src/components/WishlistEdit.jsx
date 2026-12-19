@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import {useState} from 'react'
+
+ import CategoryOptions from './CategoryOptions'
 
 const WishlistEdit = (props) => {
   const { item, onSubmit, onCancel, isSaving, error } = props
@@ -51,10 +53,7 @@ const WishlistEdit = (props) => {
           className="money-field"
           required
         >
-          <option value="Food">Food</option>
-          <option value="Shopping">Shopping</option>
-          <option value="Transportation">Transportation</option>
-          <option value="Entertainment">Entertainment</option>
+        <CategoryOptions current={category} />
         </select>
       </label>
 

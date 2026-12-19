@@ -2,8 +2,12 @@ import {useSelector,useDispatch} from 'react-redux'
 import {useState} from 'react'
 
 import {selectSpentByCategory} from '../features/expensesSlice'
-import { createBudget, updateBudget } from '../api'
+
+import {selectCategories} from '../features/categorySelectors'
+
+import {createBudget, updateBudget } from '../api'
 import { budgetAdded, budgetUpdated } from '../features/budgetsSlice'
+import CategoryOptions from './CategoryOptions'
 import BudgetEdit from './BudgetEdit'
 
 const BudgetSummary = ({ month, onMonthChange }) => {
@@ -27,6 +31,11 @@ const dispatch = useDispatch()
 const [showEdit, setShowEdit] = useState(false)
 const [isSaving, setIsSaving] = useState(false)
 const [saveError, setSaveError] = useState('')
+
+const categories = useSelector(selectCategories)
+const [newCategory, setNewCategory] = useState('')
+
+
 if (isLoading) return <p>Loading budgets…</p>
 if (error) return <p role="alert">{error}</p>
 
@@ -63,6 +72,23 @@ const handleCancel = () => {
 
 const remaining = budget ? budget.limit - spent : null
 
+const handleAddCategory = (event) => {
+  event.preventDefault()
+
+  const name = newCategory.trim()
+  if (!name || isSaving) return
+
+  const existingCategory = categories.find(
+    (option) => option.toLowerCase() === name.toLowerCase()
+  )
+
+  setCategory(existingCategory ?? name)
+  setNewCategory('')
+  setSaveError('')
+  setShowEdit(true)
+}
+
+
    return (
     <div className="rounded-2xl bg-[var(--ice)] p-5 sm:p-6">
       <h2 className="text-xl font-bold">Monthly Budget · {month}</h2>
@@ -96,13 +122,36 @@ const remaining = budget ? budget.limit - spent : null
             }}
             className="mt-1 block w-full rounded-lg border border-[var(--slate)] bg-white px-3 py-2"
           >
-            <option value="Shopping">Shopping</option>
-            <option value="Food">Food</option>
-            <option value="Transportation">Transportation</option>
-            <option value="Entertainment">Entertainment</option>
+            <CategoryOptions current={category} />
+            
           </select>
         </label>
       </div>
+
+      <form onSubmit={handleAddCategory} className="mt-3 flex flex-wrap items-end gap-2">
+        <label className="min-w-0 flex-1 text-sm font-medium">
+            Custom category
+            <input
+            type="text"
+            value={newCategory}
+            onChange={(event) => setNewCategory(event.target.value)}
+            placeholder="e.g. Travel"
+            className="money-field"
+            disabled={isSaving}
+            required
+            />
+        </label>
+
+        <button
+            type="submit"
+            className="money-button"
+            disabled={isSaving || !newCategory.trim()}
+        >
+            Use category
+        </button>
+        </form>
+
+
 
       <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="budget-stat">

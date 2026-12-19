@@ -1,7 +1,8 @@
-import { useState } from 'react'
-import { useDispatch } from 'react-redux'
-import { createExpense } from '../api'
-import { expenseAdded } from '../features/expensesSlice'
+import {useState } from 'react'
+import {useDispatch } from 'react-redux'
+import {createExpense} from '../api'
+import {expenseAdded} from '../features/expensesSlice'
+import CategoryOptions from './CategoryOptions'
 
 export default function ExpenseCreate() {
   const dispatch = useDispatch()
@@ -72,17 +73,14 @@ className="money-field"
       <label>
         Category
         <select
-className="money-field"
-        value={category}
-        onChange={(event) => setCategory(event.target.value)}
-        required
-        >
-          <option value="">Choose a category</option>
-          <option value="Food">Food</option>
-          <option value="Shopping">Shopping</option>
-          <option value="Transportation">Transportation</option>
-          <option value="Entertainment">Entertainment</option>
-        </select>
+            value={category}
+            onChange={(event) => setCategory(event.target.value)}
+            className="money-field"
+            required
+            >
+            <option value="">Choose a category</option>
+            <CategoryOptions current={category} />
+            </select>
       </label>
 
       <label>
