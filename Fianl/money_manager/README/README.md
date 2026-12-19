@@ -8,6 +8,7 @@ pick a month in the calender to check a different month. The budget card and wis
 https://canva.link/7ugqy5q25m5u2uv
 
 **steps before it runs**
+
 npm install
 
 npm install @reduxjs/toolkit react-redux
