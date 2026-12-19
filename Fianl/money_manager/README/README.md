@@ -6,8 +6,12 @@ pick a month in the calender to check a different month. The budget card and wis
 steps before it runs
 
 npm install
+
 npm install @reduxjs/toolkit react-redux
+
 npm install -D tailwindcss @tailwindcss/vite
+
 npm run server
+
 npm run dev
 ( Might have to use 'npm run dev -- force' if the rugular run dev not working)
