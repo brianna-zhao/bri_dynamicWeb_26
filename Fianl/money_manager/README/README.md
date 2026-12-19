@@ -20,20 +20,16 @@ ExpenseCreate save an user input expense into JSON Server. server returns the sa
 The reducer in expensesSlice adds the saved expense to state.expenses.items. Then budget summary and Wishlist use useSelector to get the updated values and re-render. and update to page where user can see.
 use rudex toolkit because budget summary and wishlist both use  updated data in store. So they can aaccess the same data in the same time. Unfinished form inputs in local state because only current form uses them.
 
-
 Selectors
 selectSpentByCategory filter expense by month and category, then uses .reduce() to add them up. selectRemainingCentsByCategory subtract the total spent from category budget and return the remain balance for  Wishlist.
-
 balance changes when spending or the budget change. by use selector if I move a expense from Shopping to Food, the app recalculates the Shopping total and updates the budget check for Shopping items on the Wishlist. Each item use its own category budget.
-
 
 Real form validation
 I used  Week 9 form validation in Wishlist form. When user leaves a field, onBlur marks it as touched. And shows a warning message under that field if there’s a problem. Clicking Add checks every field, including the ones the user skipped. button is diabled while request is running to prevent double submitting. 
 use this to make sure user doesn;t skip the data needed to calculate budget.
 
 **One architecture decision, and your reasoning**
-
-I put the saved records in Redux and kept the unfinished form inputs in local state. An expense belongs in the shared store because the expense list, budget card, and wishlist all depend on it as soon as it is saved. The text in the form only matters to that form until the user submits it. This keeps the wishlist's budget check tied to actual saved spending while someone is still entering or correcting an expense.
+I put the saved records in Redux and keep the unsaved form inputs in local. Expense kept in the shared store because expense list, budget card, and wishlist all refer to it as soon as it is saved. The text in the form only matters after user submit it. This keeps the wishlist's budget check tied to actual saved spending while someone is still entering or correcting an expense.
 
 
 **What broke and how I fixed it**
@@ -47,4 +43,8 @@ style for desktop and mobile
 user can now add their own category in set budget, and once ethey save the category will get updated to dropdown
 
 **What I would add with another week**
--add a Mark as Purchased to wishlist item. when you mark it would fill the expense form with the item's name, price, and category so user could confirm the actual price and date. After expense saves, the item leave wishlist and app recalculate balance.
+add a Mark as Purchased to wishlist item. when you mark it would fill the expense form with the item's name, price, and category so user could confirm the actual price and date. After expense saves, the item leave wishlist and app recalculate balance.
+
+**this is what it looks like finally**
+![alt text](<Screenshot 2026-12-18 at 9.17.21 PM.png>)
+![alt text](<Screenshot 2026-12-18 at 9.19.46 PM.png>)

@@ -40,6 +40,13 @@
       "category": "Entertainment",
       "date": "2026-12-14",
       "id": 6
+    },
+    {
+      "name": "testing",
+      "amount": 50,
+      "category": "testing",
+      "date": "2026-12-15",
+      "id": 7
     }
   ],
   "budgets": [
@@ -47,7 +54,7 @@
       "id": 1,
       "category": "Shopping",
       "month": "2026-12",
-      "limit": 340
+      "limit": 260
     },
     {
       "month": "2026-12",
@@ -66,6 +73,12 @@
       "category": "sfyhyjguhjk",
       "limit": 370,
       "id": 4
+    },
+    {
+      "month": "2026-12",
+      "category": "testing",
+      "limit": 250,
+      "id": 5
     }
   ],
   "wishlist": [
@@ -74,18 +87,6 @@
       "name": "Concert Ticket",
       "price": 899.44,
       "category": "Shopping"
-    },
-    {
-      "name": "cutwdqgvjbhsa n",
-      "price": 0.09,
-      "category": "Shopping",
-      "id": 2
-    },
-    {
-      "name": "vyhjb",
-      "price": 23,
-      "category": "Shopping",
-      "id": 3
     },
     {
       "name": "happy",
@@ -110,6 +111,12 @@
       "price": 234,
       "category": "sfyhyjguhjk",
       "id": 7
+    },
+    {
+      "name": "testinfwish",
+      "price": 245,
+      "category": "testing",
+      "id": 8
     }
   ]
 }
